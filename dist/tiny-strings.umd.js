@@ -1,7 +1,7 @@
 /**
  * tiny-strings
  *
- * @copyright 2024 Jason Mulligan <jason.mulligan@avoidwork.com>
+ * @copyright 2026 Jason Mulligan <jason.mulligan@avoidwork.com>
  * @license BSD-3-Clause
  * @version 1.0.12
  */
@@ -14,12 +14,12 @@ const MSG_INVALID_INPUT = "Argument must be an Array or Object";/**
  * @param keys
  * @param skip
  */
-function push (result, item, keys, skip) {
-	if (typeof item === STRING_STRING) {
-		result.push(item);
-	} else if (typeof item === STRING_OBJECT && item !== null) {
-		result.push(...strings(item, keys, skip));
-	}
+function push(result, item, keys, skip) {
+  if (typeof item === STRING_STRING) {
+    result.push(item);
+  } else if (typeof item === STRING_OBJECT && item !== null) {
+    result.push(...strings(item, keys, skip));
+  }
 }
 
 /**
@@ -29,28 +29,35 @@ function push (result, item, keys, skip) {
  * @param skip
  * @returns string[]
  */
-function strings (arg, keys = false, skip = []) {
-	if (typeof arg !== STRING_OBJECT || arg instanceof Map || arg instanceof Set || arg instanceof WeakMap || arg instanceof WeakSet) {
-		throw new TypeError(MSG_INVALID_INPUT);
-	}
+function strings(arg, keys = false, skip = []) {
+  if (
+    typeof arg !== STRING_OBJECT ||
+    arg instanceof Map ||
+    arg instanceof Set ||
+    arg instanceof WeakMap ||
+    arg instanceof WeakSet
+  ) {
+    throw new TypeError(MSG_INVALID_INPUT);
+  }
 
-	const result = [];
+  const result = [];
 
-	if (Array.isArray(arg)) {
-		for (const item of arg) {
-			push(result, item, keys, skip);
-		}
-	} else {
-		const argKeys = skip.length === 0 ? Object.keys(arg) : Object.keys(arg).filter(it => !skip.includes(it));
+  if (Array.isArray(arg)) {
+    for (const item of arg) {
+      push(result, item, keys, skip);
+    }
+  } else {
+    const argKeys =
+      skip.length === 0 ? Object.keys(arg) : Object.keys(arg).filter((it) => !skip.includes(it));
 
-		if (keys) {
-			result.push(...argKeys);
-		}
+    if (keys) {
+      result.push(...argKeys);
+    }
 
-		for (const key of argKeys) {
-			push(result, arg[key], keys, skip);
-		}
-	}
+    for (const key of argKeys) {
+      push(result, arg[key], keys, skip);
+    }
+  }
 
-	return result;
+  return result;
 }exports.strings=strings;}));
